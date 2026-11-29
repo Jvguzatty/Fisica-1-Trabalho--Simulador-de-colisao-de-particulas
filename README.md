@@ -6,6 +6,11 @@ https://github.com/Jvguzatty/Fisica-1-Trabalho--Simulador-de-colis-o-de-particul
 
 https://canva.link/6nwcueyn50wkj9y
 
+MECANICAS: 
+CLIQUE COM M1 PARA LANÇAR A BOLA BRANCA
+Aperte C para mudar a colisao, F para o multiplicador de forca, Z para parar o player, 
+X para todas as bolas, B para adicionar mais uma bola. TAB para esconder as informacoes.
+
 Aqui está as referencias que utilizei para construir o código:
 
 MAIOR INSPIRAÇÃO PARA O PROJETO:
