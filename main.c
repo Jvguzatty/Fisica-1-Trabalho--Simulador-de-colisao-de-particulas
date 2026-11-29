@@ -1,4 +1,3 @@
-
 #include "raylib.h"
 #include <stdlib.h>
 #include <time.h>
@@ -244,33 +243,33 @@ void info(int infos, int tipoColisao, float multiplicadorForca, float forca, Bol
 {
     if (infos == 1)
     {
-        DrawText("Colisor fisica 1 - Aperte C para mudar a colisao, F para o multiplicador de forca, Z para parar o player, X para todas as bolas,\nB para adicionar mais uma bola. TAB para esconder as informacoes.",
+        DrawText("Colisor fisica 1 - CLIQUE COM M1 PARA LANÇAR A BOLA BRANCA\nAperte C para mudar a colisao, F para o multiplicador de forca, Z para parar o player, X para todas as bolas,\nB para adicionar mais uma bola. TAB para esconder as informacoes.",
                  10, 10, 15, WHITE);
 
         if (tipoColisao == 1)
         {
-            DrawText("Perfeitamente inelastica", 10, 45, 20, YELLOW);
+            DrawText("Perfeitamente inelastica", 10, 60, 20, YELLOW);
         }
         else if (tipoColisao == 2)
         {
-            DrawText("Parcialmente inelastica", 10, 45, 20, ORANGE);
+            DrawText("Parcialmente inelastica", 10, 60, 20, ORANGE);
         }
         else if (tipoColisao == 3)
         {
-            DrawText("Elastica", 10, 45, 20, GREEN);
+            DrawText("Elastica", 10, 60, 20, GREEN);
         }
         else
         {
-            DrawText("SUPERELASTICA (EXPLOSIVA)", 10, 45, 20, RED);
+            DrawText("SUPERELASTICA (EXPLOSIVA)", 10, 60, 20, RED);
         }
 
-        DrawText(TextFormat("Multiplicador Forca: %.2fN", multiplicadorForca), 10, 70, 14, WHITE);
-        DrawText(TextFormat("Forca: %.2f N", forca), 10, 90, 14, WHITE);
-        DrawText(TextFormat("Vx: %.2f Vy: %.2f", player.velX, player.velY), 10, 110, 14, WHITE);
+        DrawText(TextFormat("Multiplicador Forca: %.2fN", multiplicadorForca), 10, 80, 14, WHITE);
+        DrawText(TextFormat("Forca: %.2f N", forca), 10, 100, 14, WHITE);
+        DrawText(TextFormat("Vx: %.2f Vy: %.2f", player.velX, player.velY), 10, 120, 14, WHITE);
     }
 
     //mostra a velocidade previsaata
-    DrawText(TextFormat("Velocidade prevista: %.2f m/s", velocidadePrevista), 10, 130, 14, SKYBLUE);
+    DrawText(TextFormat("Velocidade prevista: %.2f m/s", velocidadePrevista), 10, 140, 14, SKYBLUE);
 
     // graus
     DrawText(TextFormat("%.1f graus", anguloGraus), player.x + 35, player.y - 35, 14, YELLOW);
@@ -418,8 +417,9 @@ void resolverColisao(Bola *b1, Bola *b2, int tipoColisao)
         float dx = b2->x - b1->x;
         float dy = b2->y - b1->y;
 
-        float dist = sqrtf(dx * dx + dy * dy);
+        float dist = sqrt(dx * dx + dy * dy);
 
+        //tomar cuidado com a divicao por 0 q buga o simulador INTEIRO! !
         if (dist == 0)
         {
             return;
@@ -435,6 +435,7 @@ void resolverColisao(Bola *b1, Bola *b2, int tipoColisao)
 
         float velNormal = rvx * nx + rvy * ny;
 
+        // se a velocidade normal for MENOR eles nao se colidiram ainda 
         if (velNormal < 0)
         {
             float e;
